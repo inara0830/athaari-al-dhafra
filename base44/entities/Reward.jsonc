@@ -1,0 +1,76 @@
+{
+  "type": "object",
+  "name": "Reward",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Reward title shown in the wallet"
+    },
+    "partner": {
+      "type": "string",
+      "description": "Local Al Dhafra business offering the reward"
+    },
+    "description": {
+      "type": "string"
+    },
+    "cost_points": {
+      "type": "number",
+      "description": "Green Points required to redeem"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Food & Drink",
+        "Auto",
+        "Outdoors",
+        "Experience"
+      ],
+      "enumColors": [
+        "pink",
+        "blue",
+        "green",
+        "purple"
+      ]
+    },
+    "icon": {
+      "type": "string",
+      "description": "Icon key: coffee, car, tent, gift",
+      "default": "gift"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "object",
+  "name": "User",
+  "properties": {
+    "green_points": {
+      "type": "number",
+      "default": 0,
+      "description": "Green Points balance, awarded only by verified cleanups and cleared hotspots.",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    }
+  }
+}

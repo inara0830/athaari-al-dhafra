@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 42% 96%;
+    --foreground: 188 32% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 188 32% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 188 32% 12%;
+    --primary: 178 64% 22%;
+    --primary-foreground: 40 50% 97%;
+    --secondary: 38 40% 90%;
+    --secondary-foreground: 188 32% 16%;
+    --muted: 38 32% 91%;
+    --muted-foreground: 190 14% 42%;
+    --accent: 20 54% 52%;
+    --accent-foreground: 40 50% 97%;
+    --destructive: 0 70% 48%;
+    --destructive-foreground: 40 50% 97%;
+    --border: 38 28% 86%;
+    --input: 38 28% 86%;
+    --ring: 178 64% 30%;
+    --sand: 38 46% 92%;
+    --sand-deep: 32 36% 84%;
+    --ink: 188 32% 12%;
+    --turquoise: 178 64% 24%;
+    --turquoise-deep: 182 70% 15%;
+    --clay: 20 54% 52%;
+    --chart-1: 178 64% 28%;
+    --chart-2: 20 54% 52%;
+    --chart-3: 190 30% 40%;
+    --chart-4: 38 60% 62%;
+    --chart-5: 160 40% 38%;
+    --radius: 1.25rem;
+    --font-heading: "Outfit", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Outfit", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    --sidebar-background: 40 42% 96%;
+    --sidebar-foreground: 188 32% 12%;
+    --sidebar-primary: 178 64% 22%;
+    --sidebar-primary-foreground: 40 50% 97%;
+    --sidebar-accent: 38 40% 90%;
+    --sidebar-accent-foreground: 188 32% 12%;
+    --sidebar-border: 38 28% 86%;
+    --sidebar-ring: 178 64% 30%;
+  }
+
+  .dark {
+    --background: 188 32% 8%;
+    --foreground: 40 42% 96%;
+    --card: 188 28% 11%;
+    --card-foreground: 40 42% 96%;
+    --popover: 188 28% 11%;
+    --popover-foreground: 40 42% 96%;
+    --primary: 178 52% 52%;
+    --primary-foreground: 188 32% 8%;
+    --secondary: 188 22% 16%;
+    --secondary-foreground: 40 42% 96%;
+    --muted: 188 22% 16%;
+    --muted-foreground: 40 14% 68%;
+    --accent: 20 54% 58%;
+    --accent-foreground: 188 32% 8%;
+    --destructive: 0 62.8% 40%;
+    --destructive-foreground: 40 42% 96%;
+    --border: 188 18% 20%;
+    --input: 188 18% 20%;
+    --ring: 178 52% 52%;
+    --sand: 188 20% 14%;
+    --sand-deep: 188 20% 18%;
+    --ink: 40 42% 96%;
+    --turquoise: 178 52% 40%;
+    --turquoise-deep: 182 60% 12%;
+    --clay: 20 54% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "ss01" on;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .card-soft {
+    @apply rounded-[28px] border border-border/70 bg-card shadow-[0_1px_2px_rgba(18,44,44,0.04),0_18px_40px_-28px_rgba(18,44,44,0.28)];
+  }
+}
+
+/* Leaflet tuning to match the desert palette */
+.leaflet-container {
+  font-family: var(--font-body);
+  background: #e8e0d1;
+}
+.leaflet-control-attribution {
+  font-size: 9px;
+  background: rgba(255, 255, 255, 0.72) !important;
+  color: #4a5b5b;
+}
+.leaflet-bar {
+  border: none !important;
+  box-shadow: 0 6px 18px -10px rgba(18, 44, 44, 0.5) !important;
+}
+.leaflet-bar a {
+  border: none !important;
+  color: #0e4b47 !important;
+}

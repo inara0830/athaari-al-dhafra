@@ -1,0 +1,85 @@
+{
+  "type": "object",
+  "name": "CleanCheckout",
+  "properties": {
+    "spot_name": {
+      "type": "string",
+      "description": "Name of the beach or campsite spot that was checked out"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Display name of the camper"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Email of the camper"
+    },
+    "before_photo_url": {
+      "type": "string",
+      "description": "Photo of the spot on arrival"
+    },
+    "after_photo_url": {
+      "type": "string",
+      "description": "Photo of the spot after cleaning, analysed by AI"
+    },
+    "latitude": {
+      "type": "number"
+    },
+    "longitude": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "verified_clean",
+        "needs_attention"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ],
+      "default": "verified_clean"
+    },
+    "ai_notes": {
+      "type": "string",
+      "description": "Short note returned by the AI photo check"
+    },
+    "points_awarded": {
+      "type": "number",
+      "default": 50
+    },
+    "estimated_kg": {
+      "type": "number",
+      "description": "Estimated kilograms of litter kept out of the environment"
+    }
+  },
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

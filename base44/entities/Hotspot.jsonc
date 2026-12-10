@@ -1,0 +1,102 @@
+{
+  "type": "object",
+  "name": "Hotspot",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Short description of the litter hotspot"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "Single-Use Plastic",
+        "Charcoal / BBQ Waste",
+        "Ghost Fishing Gear",
+        "Glass / Metal"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "purple",
+        "gray"
+      ]
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "Photo taken when the hotspot was reported"
+    },
+    "latitude": {
+      "type": "number"
+    },
+    "longitude": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "needs_cleanup",
+        "cleared"
+      ],
+      "enumColors": [
+        "red",
+        "green"
+      ],
+      "default": "needs_cleanup"
+    },
+    "reported_by_name": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "cleared_photo_url": {
+      "type": "string",
+      "description": "Photo after the volunteer cleaned the spot, analysed by AI"
+    },
+    "cleared_by_name": {
+      "type": "string"
+    },
+    "cleared_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cleared_ai_notes": {
+      "type": "string"
+    },
+    "estimated_kg": {
+      "type": "number",
+      "description": "Estimated kilograms removed once cleared"
+    }
+  },
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
