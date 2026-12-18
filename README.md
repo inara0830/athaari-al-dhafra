@@ -26,8 +26,9 @@ Athari makes "Leave No Trace" camping simple, verifiable, and rewarding:
 ---
 
 ## 🚀 How to Try It
-* **Live App:** `[INSERT_YOUR_BASE44_LINK_HERE]`
-* **Demo Video:** `[INSERT_YOUR_VIDEO_LINK_HERE]` *(optional — remove this line if not adding a video)*
+* **Live App:**
+`https://athari-clean-coast.base44.app`
+* **Demo Video:** `https://drive.google.com/file/d/1r_kpORIybeLxOGcAg3n7FX-Caj55QX9h/view`
 
 ### Quick Steps for Judges
 1. Open the live app link on a mobile or desktop browser.
